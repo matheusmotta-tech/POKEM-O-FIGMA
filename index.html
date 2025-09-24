@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gif Correndo</title>
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden; /* evita barra de rolagem */
+      background: #f0f0f0;
+      background-image: url(estação.gif); /* Caminho da sua imagem */
+      background-repeat: no-repeat;
+      background-size: cover; /* Adapta a imagem a todo o fundo */
+      background-position: center; /* Centraliza a imagem */
+      background-attachment: fixed; /* Imagem não se move ao rolar a página (opcional) */
+      min-height: 100vh; /* Garante que o fundo cubra a tela inteira */
+    }
+
+    #corredor {
+      position: absolute;
+      top: 550px;   /* posição vertical */
+      right: 150px; /* começa fora da tela */
+      width: 120px; /* tamanho do gif */
+      
+    }
+  </style>
+</head>
+<body>
+  <!-- Coloque seu GIF -->
+  <img id="corredor" src="caralho.gif" alt="Pessoa correndo">
+
+  <script>
+    const corredor = document.getElementById("corredor");
+    let pos = 150; // posição inicial (fora da tela)
+    const velocidade = 5; // pixels por frame
+
+    function mover() {
+      pos += velocidade;
+      corredor.style.right = pos + "px";
+
+      // Se sumir do outro lado, recomeça
+      if (pos > window.innerWidth) {
+        pos = -corredor.width;
+      }
+
+      requestAnimationFrame(mover); // chama de novo
+    }
+
+    mover(); // inicia a animação
+  </script>
+</body>
+</html>
