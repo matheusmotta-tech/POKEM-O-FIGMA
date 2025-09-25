@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,29 +8,47 @@
   <style>
     body {
       margin: 0;
-      overflow: hidden; /* evita barra de rolagem */
+      overflow: hidden;
+      /* evita barra de rolagem */
       background: #f0f0f0;
-      background-image: url(estação.gif); /* Caminho da sua imagem */
+      background-image: url(estação.gif);
+      /* Caminho da sua imagem */
       background-repeat: no-repeat;
-      background-size: cover; /* Adapta a imagem a todo o fundo */
-      background-position: center; /* Centraliza a imagem */
-      background-attachment: fixed; /* Imagem não se move ao rolar a página (opcional) */
-      min-height: 100vh; /* Garante que o fundo cubra a tela inteira */
+      background-size: cover;
+      /* Adapta a imagem a todo o fundo */
+      background-position: center;
+      /* Centraliza a imagem */
+      background-attachment: fixed;
+      /* Imagem não se move ao rolar a página (opcional) */
+      min-height: 100vh;
+      /* Garante que o fundo cubra a tela inteira */
     }
 
     #corredor {
       position: absolute;
-      top: 550px;   /* posição vertical */
-      right: 150px; /* começa fora da tela */
-      width: 120px; /* tamanho do gif */
-      
+      top: 550px;
+      /* posição vertical */
+      right: 150px;
+      /* começa fora da tela */
+      width: 120px;
+      /* tamanho do gif */
+    }
+
+    #corredor2 {
+      position: absolute;
+      top: 100px;
+      /* outra posição vertical */
+      right: 300px;
+      width: 300px;
     }
   </style>
 </head>
+
 <body>
   <!-- Coloque seu GIF -->
   <img id="corredor" src="caralho.gif" alt="Pessoa correndo">
-
+  <!-- Segundo GIF-->
+  <img id="corredor2" src="lugia.gif" alt="Pessoa correndo também">
   <script>
     const corredor = document.getElementById("corredor");
     let pos = 150; // posição inicial (fora da tela)
@@ -45,9 +64,28 @@
       }
 
       requestAnimationFrame(mover); // chama de novo
+      const corredor2 = document.getElementById("corredor2");
+      let pos2 = 150;
+      const velocidade2 = 3; // pode ser diferente
+
+      function mover2() {
+        pos2 += velocidade2;
+        corredor2.style.right = pos2 + "px";
+
+        if (pos2 > window.innerWidth) {
+          pos2 = -corredor2.width;
+        }
+
+        requestAnimationFrame(mover2);
+      }
+
+      mover2();
+
     }
 
     mover(); // inicia a animação
+
   </script>
 </body>
+
 </html>
